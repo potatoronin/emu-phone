@@ -53,7 +53,7 @@ The right cluster is busier than the left. The glass stays centred, with **NOKIA
 
 The keypad is not a grid. Its rows are bent into an arc around a point left of the screen, so the right cluster reads as a **D**. The left keys bend the opposite way around the pad, which reads as a **Q**. In phone mode the deck is held upright with the right end at the top, so the **earpiece slots sit on the right end of the body**, past the keypad.
 
-Reference sketch: [`../sketch-front.svg`](../sketch-front.svg) (PNG next to it).
+Reference sketches: [Realistic front](sketch-front-realistic.jpg) and [In-game front](sketch-front-game.jpg).
 
 ### Colourways
 
