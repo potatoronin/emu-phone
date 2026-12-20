@@ -2,6 +2,8 @@
 
 > **Thesis:** Ngage should feel like a Nokia N-Gage QD on a desk in 2004. The shell, the 176×208 screen, the keys, and the Series 60 UI are the product. A real ARM9 / Symbian stack is not.
 
+The initial release scope is defined in [02 — Functional spec](02-functional-spec.md). The broader interactions below describe the longer-term design.
+
 Reference device: **Nokia N-Gage QD**, announced 14 April 2004, on sale 26 May 2004. Codename Starlight / Aquarius. Symbian OS 6.1, Series 60 1st Edition Feature Pack 1. Nokia also read “QD” as the face itself: the round pad plus OK make a **Q** on the left, the keypad makes a **D** on the right.
 
 This is the second deck. The original N-Gage (the taco, side-talking, battery-out card swap) is only a contrast when a detail would otherwise drift back to it.
