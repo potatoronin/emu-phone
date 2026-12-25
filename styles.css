@@ -1,0 +1,151 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #e9e8e3;
+  color: #3a3d39;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.desk {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 16px 12px;
+  gap: 10px;
+}
+
+/* Matches the 1248x832 aspect ratio of sketch-front-realistic.jpg */
+.device {
+  position: relative;
+  width: min(96vw, 1080px, calc((100vh - 68px) * 1.5));
+  aspect-ratio: 1248 / 832;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.04);
+}
+
+.shell-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Calibrated to inner LCD bezel of sketch-front-realistic.jpg:
+   x=470..777 (w=307), y=231..600 (h=369) inside 1248x832 */
+.lcd-bezel {
+  position: absolute;
+  left: 37.66%;
+  top: 27.76%;
+  width: 24.60%;
+  height: 44.35%;
+  background: #101512;
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+#lcd {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+}
+
+/* Subtle plastic lens cover reflection & faint corner vignette */
+.lcd-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(255, 255, 255, 0.025) 38%,
+      rgba(255, 255, 255, 0) 42%
+    ),
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0) 64%,
+      rgba(12, 16, 13, 0.16) 100%
+    );
+}
+
+.key-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hw-key {
+  fill: rgba(255, 255, 255, 0);
+  stroke: rgba(255, 255, 255, 0);
+  pointer-events: all;
+  cursor: pointer;
+  transition: fill 70ms ease, stroke 70ms ease;
+}
+
+.hw-key:hover {
+  fill: rgba(255, 255, 255, 0.10);
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1.5;
+}
+
+.hw-key.is-pressed,
+.hw-key:active {
+  fill: rgba(15, 18, 16, 0.30);
+  stroke: rgba(238, 136, 51, 0.55);
+  stroke-width: 2;
+}
+
+.quiet-bar {
+  width: min(96vw, 1080px, calc((100vh - 68px) * 1.5));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6b6d66;
+  padding: 0 6px;
+}
+
+.hint {
+  letter-spacing: 0.01em;
+}
+
+.quiet-btn {
+  appearance: none;
+  border: 1px solid #c7c6be;
+  background: #f2f1ec;
+  color: #3f423d;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.quiet-btn:hover {
+  background: #ffffff;
+  border-color: #a9a79d;
+}
+
+.quiet-btn:focus-visible {
+  outline: 2px solid #d8661e;
+  outline-offset: 2px;
+}

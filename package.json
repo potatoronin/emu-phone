@@ -1,0 +1,11 @@
+{
+  "name": "emu-phone",
+  "version": "0.1.0",
+  "description": "Interactive Nokia N-Gage QD (2004) prototype with Series 60 home, menu, calendar, and playable Snake game.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.js"
+  }
+}

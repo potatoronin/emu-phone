@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nokia N-Gage QD — emu-phone</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="desk">
+      <div class="device" id="device" role="application" aria-label="Nokia N-Gage QD">
+        <img
+          class="shell-photo"
+          src="specs/sketch-front-realistic.jpg"
+          alt="Nokia N-Gage QD shell"
+          draggable="false"
+        />
+
+        <!-- 176x208 portrait TFT LCD canvas aligned to the inner bezel -->
+        <div class="lcd-bezel">
+          <canvas
+            id="lcd"
+            width="176"
+            height="208"
+            aria-label="N-Gage QD 176 by 208 screen"
+          ></canvas>
+          <div class="lcd-glass" aria-hidden="true"></div>
+        </div>
+
+        <!-- Calibrated interactive hardware key hit-zones matching sketch-front-realistic.jpg (1248x832) -->
+        <svg
+          class="key-overlay"
+          viewBox="0 0 1248 832"
+          preserveAspectRatio="none"
+          aria-hidden="false"
+        >
+          <!-- D-pad 4-way ring (NO center click — QD split OK out) -->
+          <path class="hw-key" data-action="up" data-family="dpad" aria-label="D-pad Up"
+            d="M 298,337 L 252,291 A 70,70 0 0,1 344,291 Z" />
+          <path class="hw-key" data-action="right" data-family="dpad" aria-label="D-pad Right"
+            d="M 316,355 L 344,291 A 70,70 0 0,1 344,419 Z" />
+          <path class="hw-key" data-action="down" data-family="dpad" aria-label="D-pad Down"
+            d="M 298,373 L 344,419 A 70,70 0 0,1 252,419 Z" />
+          <path class="hw-key" data-action="left" data-family="dpad" aria-label="D-pad Left"
+            d="M 280,355 L 252,419 A 70,70 0 0,1 252,291 Z" />
+
+          <!-- OK key (✓) -->
+          <circle class="hw-key" data-action="ok" data-family="ok" aria-label="OK"
+            cx="379" cy="464" r="27" />
+
+          <!-- Menu key (swirl) -->
+          <polygon class="hw-key" data-action="menu" data-family="menu" aria-label="Menu"
+            points="270,486 320,492 346,554 294,570 272,528" />
+
+          <!-- Left softkey (—) -->
+          <polygon class="hw-key" data-action="leftSoft" data-family="soft" aria-label="Left select"
+            points="314,576 356,556 398,596 362,626 324,598" />
+
+          <!-- Call key (green handset) -->
+          <polygon class="hw-key" data-action="call" data-family="soft" aria-label="Call"
+            points="250,596 300,578 352,628 320,648 274,626" />
+
+          <!-- Edit key (pencil) -->
+          <polygon class="hw-key" data-action="edit" data-family="soft" aria-label="Edit"
+            points="844,228 874,198 920,236 894,264" />
+
+          <!-- C (Clear) key -->
+          <polygon class="hw-key" data-action="back" data-family="soft" aria-label="Clear"
+            points="898,188 948,194 988,228 938,246" />
+
+          <!-- Right softkey (—) -->
+          <polygon class="hw-key" data-action="rightSoft" data-family="soft" aria-label="Right select"
+            points="840,602 874,568 922,592 886,628" />
+
+          <!-- End key (red handset) -->
+          <polygon class="hw-key" data-action="end" data-family="soft" aria-label="End"
+            points="886,632 936,596 988,616 938,654" />
+
+          <!-- Number keypad (tactile clicks) -->
+          <polygon class="hw-key" data-action="key1" data-family="num" aria-label="1" points="840,282 886,274 900,334 844,344" />
+          <polygon class="hw-key" data-action="key2" data-family="num" aria-label="2" points="894,274 950,264 966,322 908,332" />
+          <polygon class="hw-key" data-action="key3" data-family="num" aria-label="3" points="958,262 1018,248 1034,308 976,320" />
+
+          <polygon class="hw-key" data-action="key4" data-family="num" aria-label="4" points="848,354 904,344 914,406 852,414" />
+          <polygon class="hw-key" data-action="ok" data-family="num" aria-label="5 (Game action)" points="914,342 974,332 984,394 924,404" />
+          <polygon class="hw-key" data-action="key6" data-family="num" aria-label="6" points="984,330 1044,318 1052,380 994,392" />
+
+          <polygon class="hw-key" data-action="key7" data-family="num" aria-label="7 (Game action)" points="854,424 916,416 914,478 848,484" />
+          <polygon class="hw-key" data-action="key8" data-family="num" aria-label="8" points="926,414 984,406 980,468 922,476" />
+          <polygon class="hw-key" data-action="key9" data-family="num" aria-label="9" points="994,404 1054,394 1046,458 988,466" />
+
+          <polygon class="hw-key" data-action="keyStar" data-family="num" aria-label="*" points="846,496 910,488 898,554 832,548" />
+          <polygon class="hw-key" data-action="key0" data-family="num" aria-label="0" points="920,486 978,478 962,548 906,554" />
+          <polygon class="hw-key" data-action="keyHash" data-family="num" aria-label="#" points="988,476 1044,468 1020,542 968,546" />
+        </svg>
+      </div>
+
+      <footer class="quiet-bar" aria-label="Controls">
+        <span class="hint">Arrows: Move &middot; Enter: OK &middot; M: Menu &middot; Esc: Back</span>
+        <button id="mute-btn" type="button" class="quiet-btn" aria-pressed="false">Sound: On</button>
+      </footer>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
